@@ -1,0 +1,26 @@
+{
+  "users": [
+    {
+      "student_id": "123",
+      "name": "yash",
+      "email": "yash@gmail.com",
+      "password_hash": "scrypt:32768:8:1$Ig6wLWRb7bprZBdp$034764e43803710aa68ff2cc0ecebdbfb8cecfdfdd74242b192acae51d7044cc916f8713a87ce60707e64a30748c079226a031132be8cabd88141188f6d88a45",
+      "created_at": "2026-12-07T21:47:38"
+    },
+    {
+      "student_id": "12",
+      "name": "temghare",
+      "email": "xyz@gmail.com",
+      "password_hash": "scrypt:32768:8:1$dkGgfno5uTrsnVdU$6cd1ac61820eb86e853fd028370fbff79eb4b32d51da1754c9af5b81d2db3339e9711c5b65f0b94f88ac3bd5c60e8f1ed789274b92cfec78bf000b3124424168",
+      "created_at": "2026-12-07T21:59:45"
+    },
+    {
+      "student_id": "13",
+      "name": "abc",
+      "email": "abc@gmail.com",
+      "password_hash": "scrypt:32768:8:1$EQuIjO0T969TIOHJ$f5284644e585be3dbcfac1f9c8aaf47d83e49b5667b639d1da7dd4257abf5a48bddf72afa521182cfb69549b558a761f64bac1cf752392e6ef410c79e03ec92c",
+      "created_at": "2026-12-08T21:53:23"
+    }
+  ],
+  "attendance": []
+}

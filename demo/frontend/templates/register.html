@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Create Account | GeoSmart</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body class="auth-body"><main class="auth-card"><a class="brand dark-brand" href="/">🌍 GeoSmart</a><h1>Create student account</h1><p class="muted">Register to access your campus portal.</p>
+<form id="registerForm"><label>Student ID<input id="student_id" name="student_id" maxlength="40" placeholder="e.g. STU101" required></label><label>Full name<input id="name" name="name" maxlength="100" placeholder="Your full name" required></label><label>Email address<input id="email" name="email" type="email" maxlength="150" placeholder="you@example.com" required></label><label>Password<input id="password" name="password" type="password" minlength="8" placeholder="At least 8 characters" required></label><button class="btn full" type="submit">Create Account</button></form>
+<p id="message" class="message" role="status"></p><p class="auth-switch">Already registered? <a href="/login">Log in</a></p><a class="back-link" href="/">← Back to home</a></main>
+<script>
+document.getElementById("registerForm").addEventListener("submit", async function(event) {
+ event.preventDefault();
+ const message = document.getElementById("message");
+ const button = this.querySelector("button");
+ button.disabled = true; message.textContent = "Creating your account...";
+ const payload = {
+  student_id: document.getElementById("student_id").value.trim(),
+  name: document.getElementById("name").value.trim(),
+  email: document.getElementById("email").value.trim(),
+  password: document.getElementById("password").value
+ };
+ try {
+  const response = await fetch("/api/register", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)});
+  const result = await response.json(); message.textContent = result.message;
+  message.className = "message " + (response.ok ? "success" : "error");
+  if (response.ok) setTimeout(() => location.href = result.redirect || "/login", 900);
+ } catch (error) { message.textContent = "Server connection failed."; message.className = "message error"; }
+ finally { button.disabled = false; }
+});
+</script></body></html>

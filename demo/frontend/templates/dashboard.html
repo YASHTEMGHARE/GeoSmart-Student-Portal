@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dashboard | GeoSmart</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body><header class="site-header"><a class="brand" href="/">🌍 GeoSmart</a><nav><a href="/dashboard">Dashboard</a><a href="/attendance">Attendance</a><a href="/campus-map">Campus Map</a><a class="nav-cta" href="/logout">Logout</a></nav></header>
+<main class="dashboard-wrap"><section class="dash-welcome"><div><span class="eyebrow">STUDENT DASHBOARD</span><h1>Hello, {{ student_name|e }} 👋</h1><p>Your campus services are ready in one place.</p></div><div class="student-pill">🎓 Student Portal</div></section>
+<section class="dashboard-grid">
+<a class="dash-card" href="/attendance"><div class="feature-icon">📍</div><h2>GPS Attendance</h2><p>Mark attendance from the configured campus area and review your attendance history.</p><span class="card-link">Open attendance →</span></a>
+<a class="dash-card" href="/campus-map"><div class="feature-icon">🗺️</div><h2>Campus Map</h2><p>View the campus reference point and locate your current position.</p><span class="card-link">Explore map →</span></a>
+<article class="dash-card"><div class="feature-icon">📅</div><h2>Timetable</h2><p>Timetable display is planned for a future version. No live class schedule is connected yet.</p><span class="status-label">Coming soon</span></article>
+<article class="dash-card"><div class="feature-icon">📝</div><h2>Assignments</h2><p>Assignment management is planned for a future version.</p><span class="status-label">Coming soon</span></article>
+</section></main><footer>© <span id="currentYear"></span> GeoSmart Student Portal</footer><script src="{{ url_for('static', filename='js/main.js') }}"></script></body></html>

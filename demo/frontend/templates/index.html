@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeoSmart Student Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/">🌍 GeoSmart</a>
+  <nav><a href="/">Home</a>{% if logged_in %}<a href="/dashboard">Dashboard</a><a href="/logout">Logout</a>{% else %}<a href="/login">Login</a><a class="nav-cta" href="/register">Create Account</a>{% endif %}</nav>
+</header>
+<main>
+  <section class="hero">
+    <span class="eyebrow">SMART CAMPUS • ONE STUDENT PORTAL</span>
+    <h1>Your campus life,<br><span>connected.</span></h1>
+    <p>Access attendance, student services and campus location information from one simple portal.</p>
+    {% if logged_in %}<a class="btn" href="/dashboard">Open Dashboard →</a>{% else %}<a class="btn" href="/register">Get Started →</a><a class="text-link" href="/login">Already registered? Log in</a>{% endif %}
+  </section>
+  <section class="feature-grid">
+    <article class="feature-card"><div class="feature-icon">📍</div><h3>GPS Attendance</h3><p>Submit attendance from the configured campus area.</p></article>
+    <article class="feature-card"><div class="feature-icon">🗺️</div><h3>Campus Map</h3><p>View the campus reference point and your current location.</p></article>
+    <article class="feature-card"><div class="feature-icon">🎓</div><h3>Student Dashboard</h3><p>Access your student portal after signing in.</p></article>
+  </section>
+</main>
+<footer>© <span id="currentYear"></span> GeoSmart Student Portal</footer>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body></html>

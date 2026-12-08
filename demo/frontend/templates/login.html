@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Student Login | GeoSmart</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body class="auth-body"><main class="auth-card"><a class="brand dark-brand" href="/">🌍 GeoSmart</a><h1>Welcome back</h1><p class="muted">Sign in with your registered Student ID or email address.</p>
+<form id="loginForm"><label>Student ID or Email<input id="student_id" name="student_id" autocomplete="username" placeholder="Enter your Student ID or registered email" required></label><label>Password<input id="password" name="password" type="password" placeholder="Enter your password" required></label><button class="btn full" type="submit">Login</button></form>
+<p id="message" class="message" role="status"></p><p class="auth-switch">New student? <a href="/register">Create an account</a></p><a class="back-link" href="/">← Back to home</a></main>
+<script>
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+ event.preventDefault();
+ const message = document.getElementById("message"); const button = this.querySelector("button");
+ button.disabled = true; message.textContent = "Checking your login...";
+ try {
+  const response = await fetch("/api/login", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({student_id:document.getElementById("student_id").value.trim(), password:document.getElementById("password").value})});
+  const result = await response.json(); message.textContent = result.message;
+  message.className = "message " + (response.ok ? "success" : "error");
+  if (response.ok) location.href = result.redirect || "/dashboard";
+ } catch (error) { message.textContent = "Server connection failed."; message.className = "message error"; }
+ finally { button.disabled = false; }
+});
+</script></body></html>
